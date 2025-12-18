@@ -1,0 +1,24 @@
+﻿@page "/foodmenu"
+@using MyStoreApp.Models
+@using MyStoreApp.Shared.Components
+
+<h3>Food Menu</h3>
+
+<div class="d-flex flex-wrap">
+    @foreach (var item in foodItems)
+    {
+        <ItemCard
+            Name="@item.Name"
+            Ingredients="@item.Ingredients"
+            Price="@item.Price" />
+    }
+</div>
+
+@code {
+    private List<FoodItem> foodItems = new()
+    {
+        new FoodItem { Name = "Pizza", Ingredients = "Cheese, Tomato", Price = 250 },
+        new FoodItem { Name = "Burger", Ingredients = "Bun, Patty, Cheese", Price = 150 },
+        new FoodItem { Name = "Pasta", Ingredients = "Pasta, Sauce", Price = 200 }
+    };
+}
