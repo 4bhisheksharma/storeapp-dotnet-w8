@@ -1,4 +1,4 @@
-﻿@page "/calculator"
+@page "/calculator"
 
 <h3>Calculator</h3>
 
@@ -12,6 +12,7 @@
         <label for="num2">Number 2:</label>
         <input type="number" class="form-control" id="num2" @bind="num2" />
     </div>
+    <br />
 
     <div>
         <button class="btn btn-primary" @onclick="Add">Add</button>
@@ -22,40 +23,3 @@
 
     <h4>Result: @result</h4>
 </div>
-
-@code {
-    private double num1 = 0;
-    private double num2 = 0;
-    private double result = 0;
-
-    // Addition
-    private void Add()
-    {
-        result = num1 + num2;
-    }
-
-    // Subtraction
-    private void Subtract()
-    {
-        result = num1 - num2;
-    }
-
-    // Multiplication
-    private void Multiply()
-    {
-        result = num1 * num2;
-    }
-
-    // Division
-    private void Divide()
-    {
-        if (num2 != 0)
-        {
-            result = num1 / num2;
-        }
-        else
-        {
-            result = double.NaN; // Handle division by zero
-        }
-    }
-}
