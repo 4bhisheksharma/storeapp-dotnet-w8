@@ -1,15 +1,20 @@
 ﻿@page "/products"
+@using MyStoreApp.Components
 @using MyStoreApp.Components.Layout
+@using MyStoreApp.Models
+@using MyStoreApp.Shared.Components
 @layout ProductLayout
 
 <h1>Products</h1>
 
-<ul>
-    <li>Product 1</li>
-    <li>Product 2</li>
-    <li>Product 3</li>
-    <li>Product 4</li>
-</ul>
+<div class="row">
+    @foreach (var product in products)
+    {
+        <div class="col-md-4">
+            <ProductCard Product="product" />
+        </div>
+    }
+</div>
 
 <button class="btn btn-primary" @onclick="DontPress">Don't Click me</button>
 
@@ -23,4 +28,13 @@
         // Calling JavaScript to show an alert dialog
         await JSRuntime.InvokeVoidAsync("alert", "I told you not to press it!\n Now go search about Reactance!");
     }
+
+    private List<Product> products = new List<Product>
+    {
+        new Product { Name = "Product 1", Price = 19.99, LikesCount = 30, ImageUrl = "https://i.pravatar.cc/200?img=1" },
+        new Product { Name = "Product 2", Price = 29.99, LikesCount = 45, ImageUrl = "https://i.pravatar.cc/200?img=2" },
+        new Product { Name = "Product 3", Price = 39.99, LikesCount = 60, ImageUrl = "https://i.pravatar.cc/200?img=3" },
+        new Product { Name = "Product 4", Price = 49.99, LikesCount = 15, ImageUrl = "https://i.pravatar.cc/200?img=4" },
+        new Product { Name = "Product 5", Price = 59.99, LikesCount = 25, ImageUrl = "https://i.pravatar.cc/200?img=5" }
+    };
 }
