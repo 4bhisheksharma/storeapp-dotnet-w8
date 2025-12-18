@@ -1,0 +1,32 @@
+﻿@inherits LayoutComponentBase
+
+<div class="page">
+    <div class="sidebar">
+        <NavMenu />
+    </div>
+
+    @* Header Section *@
+    <header class="my-4">
+        <h3 class="text-center">My Store App</h3>
+    </header>
+
+    <main class="main-content">
+        <div class="top-row px-4">
+            <a href="https://www.abhishek-sharma.com.np/" target="_blank">About Developer</a>
+        </div>
+
+        <article class="content px-4">
+            @Body
+        </article>
+    </main>
+
+
+</div>
+@* Footer Section *@
+<footer class="footer text-center my-4">
+    <p>&copy; 2025 My Store | Abhishek Sharma</p>
+</footer>
+
+@code {
+    // You can add any necessary layout logic here if needed
+}
